@@ -4,7 +4,9 @@ Great Minds AI is an interactive educational app for children, featuring learnin
 
 ## Start here
 
-**[Open the Consolidated Completion Package — 24 November 2026](FINAL_COMPLETION_PACKAGE_2026-11-24.md)**
+**[Open the Master Consolidated Package — 30 November 2026](GREAT_MINDS_AI_MASTER_PACKAGE_2026-11-30.md)**
+
+The 30 November package is the current single source of truth. The 24 November completion package and other dated files remain supporting history.
 
 This is the single source of truth for current completion status, verified backend versions, source-audit results, security findings, outstanding owner tests, child-safety gates and launch readiness. Older documents retain historical detail and must be read with their dated reconciliation notes.
 
