@@ -19,3 +19,7 @@ test("Geography progress operation-ID fallbacks remain UUID-shaped", () => {
 test("shared progress helper validates UUID operation IDs", () => {
   assert.match(helper, /const UUID_RE\s*=\s*\/\^\[0-9a-f\]/i);
 });
+
+test("Geography quiz completion invokes its local-history and cloud-save handler", () => {
+  assert.match(geography, /function shareGeographyResult\s*\([\s\S]*?\}\s*shareGeographyResult\(\);\s*q\.textContent='You finished the World Explorer Quiz!'/);
+});
