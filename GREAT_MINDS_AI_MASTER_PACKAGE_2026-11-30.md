@@ -66,8 +66,9 @@ A targeted caller audit found that `english.html` and `geography.html` had a fal
 - `english.html`: four fallback occurrences corrected.
 - `geography.html`: two fallback occurrences corrected.
 - The fallback now generates a UUID-formatted value consistent with the shared helper's validation.
-- Added `scripts/progress-operation-id-callers.test.mjs` to guard the UUID fallback format and the shared helper's UUID validation. The final PR-head CI run **46397220477** completed successfully: **23 tests passed, 0 failed**. Static repository checks also passed for that PR head.
-- These edits are on the audit branch only. They have **not** been merged or deployed. The final branch CI passed; merge and deployment remain separate owner-approved actions.
+- Added `scripts/progress-operation-id-callers.test.mjs` to guard UUID fallback format, shared helper UUID validation, and invocation of the Geography completion handler. A further code review found that Geography defined its completion/save handler but did not call it; the handler is now invoked when the final quiz question is completed, restoring the intended local-history and cloud-save attempt.
+- The earlier audit PR-head run **46397220477** passed 23 tests. The latest branch now contains one additional regression test for the Geography handler and the corresponding source fix; its own CI run must pass before merge.
+- These edits are on the audit branch only. They have **not** been merged or deployed. Merge and deployment remain separate owner-approved actions.
 
 This is an idempotency identifier, not an authentication token. The fallback is not a substitute for cryptographic account authentication.
 
@@ -137,7 +138,7 @@ The shared `student-cloud-progress.js` helper:
 - does not upload legacy anonymous local history; and
 - checks duplicate operation IDs and rejects conflicting duplicate data.
 
-The three existing Node test modules previously contained 20 tests. The audit branch adds three regression tests for UUID-format progress operation IDs and the shared helper's UUID validation, bringing the final PR-head suite to **23 tests passed, 0 failed**. These automated tests do not replace real-device or live-account acceptance.
+The three existing Node test modules previously contained 20 tests. The audit branch adds regression coverage for the English and Geography UUID fallbacks, the shared helper's UUID validation, and the Geography completion-handler invocation. The previous confirmed run passed 23 tests; the newest Geography regression is included in the current branch and must be counted only after its CI run completes. Automated tests do not replace real-device or live-account acceptance.
 
 **Remaining progress work**
 - Audit every lesson and quiz caller for stable per-attempt operation IDs and reliable retry controls.
@@ -224,10 +225,10 @@ A source file, checklist or successful CI run cannot substitute for a real devic
 
 ## 11. Safe next work order
 
-1. Final audit-branch CI **46397220477** passed: 23 tests, zero failures; static checks passed.
+1. Previous audit-branch CI **46397220477** passed: 23 tests, zero failures; the latest branch includes an additional Geography regression test and requires its own passing CI result.
 2. Owner reviews and explicitly approves merge of the draft PR; merge will trigger the configured GitHub Pages deployment.
 3. Reconcile the live classroom-call and account-deletion Edge Function source drift; do not deploy blindly.
-4. Complete the caller-by-caller progress ID/retry audit.
+4. Complete the caller-by-caller progress ID/retry audit; a targeted review has already corrected the Geography final-quiz save-handler invocation.
 5. Obtain owner approval before applying the guardian-code rate-limit migration or changing production Auth settings.
 6. Run the Android and separate-account acceptance session using the new owner run sheet.
 7. Complete guardian/legal, privacy and retention decisions.
