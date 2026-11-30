@@ -159,6 +159,7 @@ Use this map rather than treating every dated file as a separate competing statu
 | `OWNER_ACTIONS.md` | Chronological owner test and engineering log |
 | `PROJECT_STATUS.md` | Historical engineering chronology; older entries are not current status |
 | `FINAL_ANDROID_ACCEPTANCE_TESTS.md` | Android and separate-account acceptance checklist |
+| `OWNER_ANDROID_ACCEPTANCE_RUN_SHEET_2026-11-30.md` | Step-by-step owner test procedure, pass criteria, defect log and release blockers |
 | `TOMORROW_OWNER_TEST_SESSION_2026-11-24.md` | Condensed owner test session |
 | `SAFE_CLOUD_SYNC_AND_NETWORK_SEPARATION_DESIGN_2026-11-24.md` | Progress sync and Family/Local/International model |
 | `PROGRESS_SAVE_AUDIT_SUPPLEMENT_2026-11-26.md` | Vocabulary retry correction and progress audit |
