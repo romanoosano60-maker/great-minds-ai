@@ -296,6 +296,10 @@
     const localRecord = {
       id: operationId,
       student_nickname: studentNickname,
+      // Keep authenticated and unverified-session records out of the independent
+      // nickname-only history on shared devices.
+      owner_id: user ? user.id : null,
+      storage_scope: authCheckFailed ? "unverified-session" : (user ? "authenticated" : "independent-local"),
       subject,
       activity_key: activityKey,
       score,

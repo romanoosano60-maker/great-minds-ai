@@ -1,0 +1,237 @@
+# Great Minds AI — Master Consolidated Package
+
+**Audit date:** 30 November 2026  
+**Repository:** `romanoosano60-maker/great-minds-ai`  
+**Default branch snapshot checked:** `main` at `5e113b67ff1e2b921f671bbc2757353869c05dc8`  
+**Purpose:** single entry point for the app, source modules, engineering documents, backend evidence, owner tests, safety gates and release decision.
+
+> **Authority:** This document supersedes the 24 November consolidated completion package as the current status summary. Older dated files remain available as supporting evidence and history. Do not treat an older checkpoint as newer than this document.
+
+## 1. Product baseline — preserve
+
+- Keep the permanent colourful rocket home screen and current subject navigation.
+- Keep the compact three-page home dashboard.
+- Keep Student, Parent and Teacher areas distinct and protected.
+- Preserve the existing picture library, picture stories, 3D graphics, learning games, rewards and certificate features.
+- Keep Great Minds AI separate from Dubai Life and the AI e-book.
+- Use fictional test data only until child privacy, guardian consent, security and owner acceptance gates are complete.
+- Do not enable open child-to-child messaging or unverified AI voice features for a public child-focused release.
+
+## 2. Repository inventory
+
+The checked main-branch Git tree contains **223 tracked files**:
+- 63 HTML pages;
+- 99 SVG assets;
+- 26 Markdown documents;
+- 18 SQL files;
+- 10 standalone JavaScript files;
+- 3 Node test modules;
+- 3 TypeScript Edge Function source files; and
+- 1 GitHub Actions workflow.
+
+The app is modular, not one giant HTML file. Keep subject pages, shared scripts, assets, SQL migrations, Edge Functions and documentation in their proper folders. The “one package” is one authoritative index and release handover, not a destructive merge of all source files into one file.
+
+### Main product areas in source
+
+- Home and navigation: `index.html`.
+- Core learning: Mathematics, English, Vocabulary, Reading/Writing, Science, Social Studies, History, Geography, Home Science, Computer Studies and General Knowledge.
+- Extensions: Discovery & Creativity, Life Skills & Wellbeing, Guided Research, Encyclopedia, Advanced Learning, Creative Arts, Picture Stories and other practice pages.
+- Engagement: Learning Games, rewards, stars, certificates and local history.
+- Accounts and supervision: login/recovery, Student Profile, Parent and Teacher dashboards, connected progress, homework and certificates.
+- Classroom systems: classroom setup, international classroom pilot, secure network explanation, classroom call page and classroom call-token function.
+- Backend: Supabase configuration, authenticated progress helper, SQL schema/migrations and three Edge Functions.
+
+The presence of a page or button in the repository is not proof that its live interaction has passed a real-device test.
+
+## 3. Current verification snapshot
+
+### GitHub source checks and deployment — verified for main snapshot
+
+Latest checked main commit: `5e113b67ff1e2b921f671bbc2757353869c05dc8`.
+
+- Static repository checks run **45797240284**: completed successfully.
+- The run executed the repository's three Node test modules: **20 tests passed, 0 failed**.
+- Static audit: **63 HTML files**, **10 standalone JavaScript files**, **132 executable inline script blocks**, and **619 local href/src references** checked.
+- Result: local references resolved and standalone/inline JavaScript parsed successfully.
+- GitHub Pages build/deployment run **45797239881**: build, status-report and deploy jobs completed successfully.
+
+These checks prove the configured tests and static repository checks passed for the named main commit and that its Pages workflow deployed. They do not prove every page works in a browser, that external services are reachable, or that Android, account, audio/video, RLS and legal tests passed.
+
+### Source corrections prepared on the audit branch
+
+Branch: `audit/consolidated-package-and-progress-id-fix-2026-11-30`.
+
+A targeted caller audit found that `english.html` and `geography.html` had a fallback operation ID shaped like `gm-<timestamp>-<random>`. The shared progress helper validates operation IDs as UUIDs, so this fallback would be rejected on browsers where `crypto.randomUUID()` is unavailable.
+
+- `english.html`: four fallback occurrences corrected.
+- `geography.html`: two fallback occurrences corrected.
+- The fallback now generates a UUID-formatted value consistent with the shared helper's validation.
+- Added `scripts/progress-operation-id-callers.test.mjs` to guard UUID fallback format, shared helper UUID validation, and invocation of the Geography completion handler. A further code review found that Geography defined its completion/save handler but did not call it; the handler is now invoked when the final quiz question is completed, restoring the intended local-history and cloud-save attempt.
+- The earlier audit PR-head run **46397220477** passed 23 tests. The latest branch now contains one additional regression test for the Geography handler and the corresponding source fix; its own CI run must pass before merge.
+- These edits are on the audit branch only. They have **not** been merged or deployed. Merge and deployment remain separate owner-approved actions.
+
+This is an idempotency identifier, not an authentication token. The fallback is not a substitute for cryptographic account authentication.
+
+## 4. Supabase live snapshot — read-only recheck 30 November 2026
+
+Project `ryuchmmnyjyldwouidyy`:
+- Status: **ACTIVE_HEALTHY**.
+- PostgreSQL: 17.11.
+- Region: eu-west-2 (London).
+
+### Active Edge Functions
+
+| Function | Live version | Status | JWT verification | Source comparison |
+|---|---:|---|---|---|
+| `ai-teacher` | 9 | ACTIVE | On | Exact match with repository source at audit time |
+| `classroom-call-token` | 9 | ACTIVE | On | Live code differs from repository source |
+| `account-deletion-request` | 7 | ACTIVE | On | Live code differs from repository source |
+
+**Source drift requiring reconciliation:** the deployed classroom-call function returns HTTP 400 for a LiveKit/upstream failure, while repository source returns HTTP 502 with a service-unavailable message. The deployed account-deletion function is an older implementation; repository source contains additional response/header and duplicate-request race-handling improvements. Do not redeploy either function blindly. Review the exact live/repository diff, run appropriate tests, then deploy only through a controlled change with owner approval.
+
+The AI Teacher deployed v9 source matches the repository copy. The function authenticates the caller, checks approved-teacher or active guardian/student-link eligibility, validates input, applies database quota checks, and calls the AI provider server-side. The OpenAI key must remain in Supabase Function Secrets. Secret values are not readable in this audit and must never be pasted into chat or browser code.
+
+**Not verified:** a successful authenticated AI answer, provider secret presence, quota behaviour with real accounts, LiveKit secret presence, or a real separate-device classroom call. The request-only account deletion function records an adult request for manual review; it does not delete accounts or child records automatically.
+
+### Database schema and access controls
+
+Read-only inspection reconfirmed:
+- `classrooms.Country` is free-text. There is no enforced `network_type`, normalized verified country code or approved cross-border partnership field.
+- `teacher_profiles` has approval status but no verified country fields.
+- `classroom_members` stores membership and guardian-consent status.
+- `guardian_relationships` is the separate family/guardian relationship model.
+- Student progress policies allow a student to read their own rows, active linked guardians to read linked learner progress, and approved classroom teachers to read only approved/consented classroom-member progress. Student inserts are bound to their own authenticated ID and an active guardian relationship.
+- Classroom membership approval is constrained to the approved owning teacher and approved guardian-consent status.
+
+**Network safety:** Family Network is represented by guardian relationships. Local School and International Network are not separate enforced database network types yet. A teacher-entered country string is not verified country evidence. Do not expose real cross-border student data or describe the current pilot as a live international network.
+
+### Migrations
+
+The live migration history currently ends with the 10 November 2026 entries. Repository migration `supabase/migrations/20261120_rate_limit_guardian_consent_codes.sql` is **not applied**. The private issuance-counter table `private.guardian_consent_code_issuance` is absent. The live `private.create_guardian_consent_code()` function is owned by postgres, SECURITY DEFINER, has an empty search path, denies anon execution and permits authenticated execution; it does not yet enforce the proposed three-code-per-hour limit.
+
+The migration has a review and rollback file, but applying it changes production database behaviour. It requires explicit owner approval and the controlled apply/verification sequence in `GUARDIAN_CONSENT_RATE_LIMIT_REVIEW_2026-11-26.md`. No database schema, migration, policy, secret or user data was changed during this audit.
+
+### Supabase advisors — observed 30 November 2026
+
+**Security**
+- Three informational “RLS enabled, no policy” findings: `private.ai_teacher_daily_usage`, `private.classroom_join_attempts`, and `public.account_deletion_requests`. The reviewed design intentionally denies direct client table access; do not add broad policies just to silence the notices.
+- One warning remains: **Leaked Password Protection Disabled**. Review the Auth plan/settings with the project owner and re-run the advisor after any approved change.
+
+**Performance**
+- Five unused-index notices.
+- Two multiple-permissive-SELECT-policy warnings: `homework_assignments` and `student_learning_progress`. These policies represent different teacher, student and guardian access paths. Do not remove indexes or combine policies without query-plan evidence and positive/negative RLS tests.
+
+**Health**
+- No findings returned.
+
+Recent log-source discovery returned PostgreSQL and PgBouncer logs; no Edge Function log source appeared in that sample. This is not evidence of successful AI or call requests.
+
+## 5. Progress-saving architecture
+
+The shared `student-cloud-progress.js` helper:
+- validates subject/activity lengths and score/count bounds;
+- uses authenticated user identity for cloud inserts;
+- uses existing Supabase RLS as the access authority;
+- keeps device-local history separate from secure cloud progress;
+- supports an identity-bound retry queue for new authenticated progress records;
+- caps the queue at 100 records and expires entries after 30 days;
+- does not upload legacy anonymous local history; and
+- checks duplicate operation IDs and rejects conflicting duplicate data.
+
+The three existing Node test modules previously contained 20 tests. The audit branch adds regression coverage for the English and Geography UUID fallbacks, the shared helper's UUID validation, and the Geography completion-handler invocation. The latest PR-head workflow **46398225951** passed after the Geography fix. The three Node test files contain 24 test cases, and the workflow test/static-audit steps passed. Automated tests do not replace real-device or live-account acceptance.
+
+**Remaining progress work**
+- Audit every lesson and quiz caller for stable per-attempt operation IDs and reliable retry controls.
+- Test offline/reconnect and account-switch behaviour on Android with separate adult-controlled test accounts.
+- Verify parent visibility from a second device and unrelated-account denial.
+- Test browser storage disabled/full and ensure the UI never claims a cloud save without server confirmation.
+- Keep device-only Independent Student history clearly distinguished from secure cross-device cloud records.
+
+## 6. Consolidated supporting documents
+
+Use this map rather than treating every dated file as a separate competing status report.
+
+| Document | Purpose |
+|---|---|
+| `README.md` | Project entry point and current package link |
+| `SOURCE_CODE_COMPLETION_PACKAGE_2026-11-24.md` | Subject-by-subject source map, shared systems, backend inventory and integration order |
+| `GREAT_MINDS_MASTER_GUIDE.md` | Architecture and integration guide |
+| `PRODUCTION_READINESS.md` | Production, safety and release gates |
+| `OWNER_ACTIONS.md` | Chronological owner test and engineering log |
+| `PROJECT_STATUS.md` | Historical engineering chronology; older entries are not current status |
+| `FINAL_ANDROID_ACCEPTANCE_TESTS.md` | Android and separate-account acceptance checklist |
+| `OWNER_ANDROID_ACCEPTANCE_RUN_SHEET_2026-11-30.md` | Step-by-step owner test procedure, pass criteria, defect log and release blockers |
+| `TOMORROW_OWNER_TEST_SESSION_2026-11-24.md` | Condensed owner test session |
+| `SAFE_CLOUD_SYNC_AND_NETWORK_SEPARATION_DESIGN_2026-11-24.md` | Progress sync and Family/Local/International model |
+| `PROGRESS_SAVE_AUDIT_SUPPLEMENT_2026-11-26.md` | Vocabulary retry correction and progress audit |
+| `GUARDIAN_CONSENT_RATE_LIMIT_REVIEW_2026-11-26.md` | Pending production migration, verification and rollback |
+| `CHILD_PRIVACY_SECURITY_REVIEW_2026-11-09.md` | Child privacy and consent technical review |
+| `ACCOUNT_DELETION_WORKFLOW.md` and `ACCOUNT_DELETION_RETENTION_AUDIT_2026-11-09.md` | Request-only deletion and retention process |
+| `DATA_RETENTION_DECISIONS_REQUIRED.md` | Owner decisions still needed for retention/deletion |
+| `PRIVACY_POLICY_WORKING_DRAFT.md` | Internal draft only; not final legal policy |
+| `PUBLISHING_READINESS.md` and `STORE_LISTING_DRAFT.md` | Store preparation drafts and owner decisions |
+| `PLAY_STORE_BRAND_DIRECTION.md` | Brand and store asset direction |
+| `LIVEKIT_SETUP.md` | Classroom call provider setup |
+
+Older versions of the documents remain useful for chronology but are subordinate to this master package where their status differs.
+
+## 7. Owner acceptance still required
+
+Use separate adult-controlled fictional test accounts and real Android devices. Do not use real children's personal data during testing.
+
+1. Home screen, all three home pages, every subject tile, login and unified hub.
+2. Student, Parent and Teacher sign-in, sign-out, password reset, session expiry and role boundaries.
+3. English alphabet, picture/word matching, vowels, vocabulary, stories and audio stop/navigation.
+4. Mathematics, English, Science and other subject quizzes; progress save, retry, offline queue and reconnect.
+5. Student A offline progress must never upload under Student B; verify A's own account can later sync.
+6. Guardian consent code, expiry, one-time use, teacher approval and revocation.
+7. Unrelated parent/student/teacher accounts must not read another learner's records or classroom.
+8. Teacher homework assignment, student submission, teacher marking and linked parent view on a second device.
+9. AI Teacher authenticated response, unrelated-account rejection, quota, microphone, Listen, Stop and navigation cleanup.
+10. Classroom calls on separate devices: camera/microphone start OFF, teacher-only start/end, guardian observer-only, network interruption and disconnect cleanup.
+11. Slow network, browser storage restrictions, small-screen layout, keyboard/focus, accessibility and missing resources.
+12. Adult account-deletion request workflow only; verify manual review and retention process. Do not delete production accounts as a test.
+
+## 8. Privacy, child-safety and legal gates
+
+- Current guardian consent is an authenticated, verified-email account plus an affirmative guardian declaration. It does **not** independently prove legal guardianship.
+- Choose and implement a suitable guardian-verification process for each launch territory and obtain qualified legal/privacy review.
+- Finalise data inventory, privacy notice, consent language, vendor/processor disclosures, retention, export/correction, consent withdrawal, account closure and backup deletion.
+- Keep child-to-child messaging disabled until moderation, reporting, blocking, adult escalation, retention and realtime authorization are implemented and tested.
+- Keep live AI voice disabled until runtime, safety controls, provider disclosures, retention and parent controls are verified.
+- Do not expose Supabase service-role keys, OpenAI keys or LiveKit secrets in browser source, public files or chat.
+
+## 9. Android and publishing status
+
+The repository is a GitHub Pages web app. The current source inventory does not contain a native Android project, Capacitor configuration, Android package manifest, service worker or signed Android App Bundle. Native Android packaging has not started.
+
+Before any store submission:
+- complete web and Android acceptance;
+- decide the first-release feature set and launch territories;
+- finalise privacy/legal and guardian verification;
+- produce and test the signed native build;
+- complete store declarations, age rating, privacy disclosures, app access instructions, screenshots, support and publisher details; and
+- obtain the owner's explicit submission approval.
+
+## 10. Four separate completion measures
+
+Do not combine these into one percentage:
+1. **Source engineering** — code and documentation present and statically checked.
+2. **Live service/deployment** — website and backend runtime operation verified.
+3. **Owner acceptance** — Android, separate-account, audio/video and cross-device tests passed.
+4. **Launch readiness** — privacy/legal, retention/deletion, guardian verification and native packaging complete.
+
+A source file, checklist or successful CI run cannot substitute for a real device/account test. The project is **not** independently certified as fully working, child-safe or store-ready.
+
+## 11. Safe next work order
+
+1. Latest audit-branch CI **46398225951** passed after the Geography fix; all 24 declared Node test cases are covered by the passing test step, and static checks passed.
+2. Owner reviews and explicitly approves merge of the draft PR; merge will trigger the configured GitHub Pages deployment.
+3. Reconcile the live classroom-call and account-deletion Edge Function source drift; do not deploy blindly.
+4. Continue the caller-by-caller progress ID/retry audit; targeted fixes now cover the Geography completion handler and independent local-history account-scope separation.
+5. Obtain owner approval before applying the guardian-code rate-limit migration or changing production Auth settings.
+6. Run the Android and separate-account acceptance session using the new owner run sheet.
+7. Complete guardian/legal, privacy and retention decisions.
+8. Only then begin native Android packaging and release preparation.
+
+**Audit conclusion:** Great Minds AI has substantial learning content, a modular web app, deployed Supabase functions, identity-bound progress retry and a successful static CI/deployment history. The main remaining work is controlled source/backend reconciliation, full progress-caller review, authenticated AI and LiveKit runtime verification, Android/separate-account acceptance, verified network boundaries, guardian/legal safeguards and native packaging.

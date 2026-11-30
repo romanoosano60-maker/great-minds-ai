@@ -112,6 +112,8 @@ test("keeps progress device-local when no Supabase client is available", async (
   assert.equal(env.readRows().length, 1);
   assert.equal(env.readQueue().length, 0);
   assert.equal(env.readRows()[0].subject, "Mathematics");
+  assert.equal(env.readRows()[0].storage_scope, "independent-local");
+  assert.equal(env.readRows()[0].owner_id, null);
 });
 
 test("inserts progress using the currently authenticated student ID", async () => {
@@ -122,6 +124,8 @@ test("inserts progress using the currently authenticated student ID", async () =
   assert.equal(result.localSaved, true);
   assert.equal(db.calls.table, "student_learning_progress");
   assert.equal(db.calls.inserted[0].student_id, STUDENT_A);
+  assert.equal(env.readRows()[0].storage_scope, "authenticated");
+  assert.equal(env.readRows()[0].owner_id, STUDENT_A);
   assert.equal(db.calls.inserted[0].id, OPERATION_ID);
   assert.equal(env.readQueue().length, 0);
 });
