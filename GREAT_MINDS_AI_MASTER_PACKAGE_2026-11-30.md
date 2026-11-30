@@ -66,7 +66,8 @@ A targeted caller audit found that `english.html` and `geography.html` had a fal
 - `english.html`: four fallback occurrences corrected.
 - `geography.html`: two fallback occurrences corrected.
 - The fallback now generates a UUID-formatted value consistent with the shared helper's validation.
-- These edits are on the audit branch only. They have **not** been merged or deployed. CI for this branch/PR must pass before merge.
+- Added `scripts/progress-operation-id-callers.test.mjs` to guard the UUID fallback format and the shared helper's UUID validation. The final PR-head CI run is pending.
+- These edits are on the audit branch only. They have **not** been merged or deployed. CI for the final branch/PR head must pass before merge.
 
 This is an idempotency identifier, not an authentication token. The fallback is not a substitute for cryptographic account authentication.
 
