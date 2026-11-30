@@ -228,7 +228,7 @@ A source file, checklist or successful CI run cannot substitute for a real devic
 1. Latest audit-branch CI **46398225951** passed after the Geography fix; all 24 declared Node test cases are covered by the passing test step, and static checks passed.
 2. Owner reviews and explicitly approves merge of the draft PR; merge will trigger the configured GitHub Pages deployment.
 3. Reconcile the live classroom-call and account-deletion Edge Function source drift; do not deploy blindly.
-4. Complete the caller-by-caller progress ID/retry audit; a targeted review has already corrected the Geography final-quiz save-handler invocation.
+4. Continue the caller-by-caller progress ID/retry audit; targeted fixes now cover the Geography completion handler and independent local-history account-scope separation.
 5. Obtain owner approval before applying the guardian-code rate-limit migration or changing production Auth settings.
 6. Run the Android and separate-account acceptance session using the new owner run sheet.
 7. Complete guardian/legal, privacy and retention decisions.
