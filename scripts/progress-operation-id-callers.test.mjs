@@ -23,3 +23,10 @@ test("shared progress helper validates UUID operation IDs", () => {
 test("Geography quiz completion invokes its local-history and cloud-save handler", () => {
   assert.match(geography, /function shareGeographyResult\s*\([\s\S]*?\}\s*shareGeographyResult\(\);\s*q\.textContent='You finished the World Explorer Quiz!'/);
 });
+
+test("independent learner history imports only matching local-only records", () => {
+  const independent = readFileSync(new URL("../independent-student.html", import.meta.url), "utf8");
+  assert.match(helper, /owner_id:\\s*user\\s*\\?\\s*user\\.id\\s*:\\s*null/);
+  assert.match(helper, /storage_scope:\\s*authCheckFailed\\s*\\?\\s*"unverified-session"/);
+  assert.match(independent, /storage_scope==="independent-local"&&r\\.student_nickname===nickname/);
+});
