@@ -66,8 +66,8 @@ A targeted caller audit found that `english.html` and `geography.html` had a fal
 - `english.html`: four fallback occurrences corrected.
 - `geography.html`: two fallback occurrences corrected.
 - The fallback now generates a UUID-formatted value consistent with the shared helper's validation.
-- Added `scripts/progress-operation-id-callers.test.mjs` to guard the UUID fallback format and the shared helper's UUID validation. The final PR-head CI run is pending.
-- These edits are on the audit branch only. They have **not** been merged or deployed. CI for the final branch/PR head must pass before merge.
+- Added `scripts/progress-operation-id-callers.test.mjs` to guard the UUID fallback format and the shared helper's UUID validation. The final PR-head CI run **46397220477** completed successfully: **23 tests passed, 0 failed**. Static repository checks also passed for that PR head.
+- These edits are on the audit branch only. They have **not** been merged or deployed. The final branch CI passed; merge and deployment remain separate owner-approved actions.
 
 This is an idempotency identifier, not an authentication token. The fallback is not a substitute for cryptographic account authentication.
 
@@ -137,7 +137,7 @@ The shared `student-cloud-progress.js` helper:
 - does not upload legacy anonymous local history; and
 - checks duplicate operation IDs and rejects conflicting duplicate data.
 
-The current automated suite contains 20 tests covering input validation, local-only behaviour, authenticated ownership, missing session, guardian/RLS denial, same-account retry, account switching, legacy-history exclusion, queue limits/expiry, duplicate handling and bounded reads.
+The three existing Node test modules previously contained 20 tests. The audit branch adds three regression tests for UUID-format progress operation IDs and the shared helper's UUID validation, bringing the final PR-head suite to **23 tests passed, 0 failed**. These automated tests do not replace real-device or live-account acceptance.
 
 **Remaining progress work**
 - Audit every lesson and quiz caller for stable per-attempt operation IDs and reliable retry controls.
@@ -223,12 +223,12 @@ A source file, checklist or successful CI run cannot substitute for a real devic
 
 ## 11. Safe next work order
 
-1. Run CI for the 30 November audit branch and resolve any failures.
-2. Review and merge the UUID fallback fix and this consolidated package only after CI passes.
+1. Final audit-branch CI **46397220477** passed: 23 tests, zero failures; static checks passed.
+2. Owner reviews and explicitly approves merge of the draft PR; merge will trigger the configured GitHub Pages deployment.
 3. Reconcile the live classroom-call and account-deletion Edge Function source drift; do not deploy blindly.
 4. Complete the caller-by-caller progress ID/retry audit.
 5. Obtain owner approval before applying the guardian-code rate-limit migration or changing production Auth settings.
-6. Run the Android and separate-account acceptance session.
+6. Run the Android and separate-account acceptance session using the new owner run sheet.
 7. Complete guardian/legal, privacy and retention decisions.
 8. Only then begin native Android packaging and release preparation.
 
