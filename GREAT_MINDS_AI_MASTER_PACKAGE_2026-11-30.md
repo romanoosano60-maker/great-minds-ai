@@ -138,7 +138,7 @@ The shared `student-cloud-progress.js` helper:
 - does not upload legacy anonymous local history; and
 - checks duplicate operation IDs and rejects conflicting duplicate data.
 
-The three existing Node test modules previously contained 20 tests. The audit branch adds regression coverage for the English and Geography UUID fallbacks, the shared helper's UUID validation, and the Geography completion-handler invocation. The previous confirmed run passed 23 tests; the newest Geography regression is included in the current branch and must be counted only after its CI run completes. Automated tests do not replace real-device or live-account acceptance.
+The three existing Node test modules previously contained 20 tests. The audit branch adds regression coverage for the English and Geography UUID fallbacks, the shared helper's UUID validation, and the Geography completion-handler invocation. The latest PR-head workflow **46398225951** passed after the Geography fix. The three Node test files contain 24 test cases, and the workflow test/static-audit steps passed. Automated tests do not replace real-device or live-account acceptance.
 
 **Remaining progress work**
 - Audit every lesson and quiz caller for stable per-attempt operation IDs and reliable retry controls.
@@ -225,7 +225,7 @@ A source file, checklist or successful CI run cannot substitute for a real devic
 
 ## 11. Safe next work order
 
-1. Previous audit-branch CI **46397220477** passed: 23 tests, zero failures; the latest branch includes an additional Geography regression test and requires its own passing CI result.
+1. Latest audit-branch CI **46398225951** passed after the Geography fix; all 24 declared Node test cases are covered by the passing test step, and static checks passed.
 2. Owner reviews and explicitly approves merge of the draft PR; merge will trigger the configured GitHub Pages deployment.
 3. Reconcile the live classroom-call and account-deletion Edge Function source drift; do not deploy blindly.
 4. Complete the caller-by-caller progress ID/retry audit; a targeted review has already corrected the Geography final-quiz save-handler invocation.
