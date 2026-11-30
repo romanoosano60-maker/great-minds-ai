@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const english = readFileSync(new URL("../english.html", import.meta.url), "utf8");
+const geography = readFileSync(new URL("../geography.html", import.meta.url), "utf8");
+const helper = readFileSync(new URL("../student-cloud-progress.js", import.meta.url), "utf8");
+
+test("English progress operation-ID fallbacks remain UUID-shaped", () => {
+  assert.doesNotMatch(english, /:"gm-"\s*\+\s*Date\.now\(\)/);
+  assert.match(english, /:"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx"\.replace\(/);
+});
+
+test("Geography progress operation-ID fallbacks remain UUID-shaped", () => {
+  assert.doesNotMatch(geography, /:"gm-"\s*\+\s*Date\.now\(\)/);
+  assert.match(geography, /:"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx"\.replace\(/);
+});
+
+test("shared progress helper validates UUID operation IDs", () => {
+  assert.match(helper, /const UUID_RE\s*=\s*\/\^\[0-9a-f\]/i);
+});
