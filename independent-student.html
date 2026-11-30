@@ -63,7 +63,8 @@ $("startLearning").addEventListener("click",function(){
 });
 const existing=getProfile();if(existing){$("studentName").value=existing.nickname||"";$("studentLevel").value=existing.level||"Beginner";openSpace(existing)}
 $("saveWork").addEventListener("click",function(){
- const pending=read(PENDING),saved=read(SAVED),seen=new Set(saved.map(function(r){return r.local_id}));let added=0;
+ const profile=getProfile(),nickname=profile&&profile.nickname?profile.nickname:"";
+ const pending=read(PENDING).filter(function(r){return r&&r.storage_scope==="independent-local"&&r.student_nickname===nickname;}),saved=read(SAVED),seen=new Set(saved.map(function(r){return r.local_id}));let added=0;
  pending.forEach(function(r){
   const stamp=r.completed_at||new Date().toISOString(),nickname=(getProfile()||{}).nickname||"Learner",fingerprint=[nickname,r.subject,r.activity_key,r.score,r.max_score,r.source,stamp].join("|");
   if(seen.has(fingerprint))return;
