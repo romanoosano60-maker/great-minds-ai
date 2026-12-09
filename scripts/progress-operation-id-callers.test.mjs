@@ -92,3 +92,10 @@ test("extra subject lesson choices rotate without changing their original onclic
     assert.match(source, /buttons\.slice\(offset\)\.concat\(buttons\.slice\(0,offset\)\)/, page + " must reorder existing buttons without rewriting their original answer indexes");
   }
 });
+
+
+test("Advanced Learning rotates displayed choices while preserving the original answer index", () => {
+  const source = readFileSync(new URL("../advanced-learning.html", import.meta.url), "utf8");
+  assert.match(source, /const offset=index%item\.a\.length;item\.a\.forEach/);
+  assert.match(source, /choose\(originalIndex\)/);
+});
