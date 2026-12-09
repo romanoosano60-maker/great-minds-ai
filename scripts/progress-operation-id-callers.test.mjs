@@ -74,3 +74,11 @@ test("additional learning challenges rotate choices against their original answe
   assert.match(lifeSkills, /const options=q\[1\],offset=qi%options\.length;options\.forEach/);
   assert.match(lifeSkills, /choose\(originalIndex\)/);
 });
+
+
+test("Guided Research loads the shared cloud progress helper used by its save handler", () => {
+  const source = readFileSync(new URL("../guided-research.html", import.meta.url), "utf8");
+  assert.match(source, /src=["']student-cloud-progress\.js["']/);
+  assert.match(source, /src=["']supabase-config\.js["']/);
+  assert.match(source, /function saveResearchCloud/);
+});
