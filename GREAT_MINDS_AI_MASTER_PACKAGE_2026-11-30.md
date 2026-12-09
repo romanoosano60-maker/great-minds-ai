@@ -342,3 +342,12 @@ The new rotation changes and Guided Research helper connection are committed on 
 ### CI correction note — Life Skills renderer
 
 The first CI run after adding answer rotation to the additional learning activities reported a JavaScript syntax error in the Life Skills renderer (one extra closing parenthesis). The 30 Node regression tests had all passed, but the static audit correctly rejected the page. The extra parenthesis has now been removed in `life-skills.html`. A fresh CI run for the corrected branch head is required before this additional activity batch is marked verified.
+
+
+### Additional activity batch — verification result — 9 December 2026
+
+The Life Skills syntax correction and all preceding answer-rotation, UUID, and Guided Research helper-wiring changes are included in the successful PR workflow run **48230494928** (run number 538) for commit `dffc1b2a06909b617db3bab74802ca50f43aa9b8`. The 30 Node tests passed and the static audit passed after scanning 63 HTML files, 10 JavaScript files, 132 executable inline script blocks and 621 local href/src references. The earlier failed run 48230389647 is retained in the audit history; it exposed the extra parenthesis and is superseded by the successful corrected run.
+
+The SVG source review also confirmed that sampled English, Science, Geography, History and Computer Studies illustration files have semantic SVG titles/descriptions and valid viewBoxes. The corresponding core page image tags have alt text. This is a sampled source inspection, not a visual device rendering review of all 99 SVG assets.
+
+**Newly source-verified changes:** answer rotation in Encyclopedia (quick check and extended challenge), Reading & Writing, Creative Arts, Guided Research and Life Skills; Guided Research now loads its required Supabase/progress helper scripts. Life Skills remains deliberately local-only per its own notice. Real-device usability and authenticated cloud writes remain owner acceptance tasks.
