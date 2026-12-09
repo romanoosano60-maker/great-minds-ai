@@ -82,3 +82,13 @@ test("Guided Research loads the shared cloud progress helper used by its save ha
   assert.match(source, /src=["']supabase-config\.js["']/);
   assert.match(source, /function saveResearchCloud/);
 });
+
+
+test("extra subject lesson choices rotate without changing their original onclick answer indexes", () => {
+  for (const page of ["english-extra.html", "math-extra.html", "science-extra.html", "computer-extra.html", "social-extra.html"]) {
+    const source = readFileSync(new URL("../" + page, import.meta.url), "utf8");
+    assert.match(source, /function gmRotateExtraLessonChoices\(\)/, page + " must include the answer-order rotation");
+    assert.match(source, /const offset=\(index\+1\)%buttons\.length/, page + " must vary answer positions by lesson");
+    assert.match(source, /buttons\.slice\(offset\)\.concat\(buttons\.slice\(0,offset\)\)/, page + " must reorder existing buttons without rewriting their original answer indexes");
+  }
+});
