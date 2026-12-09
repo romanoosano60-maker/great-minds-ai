@@ -259,3 +259,33 @@ The current audit-branch head at the time of this update (d2481c83cda20e185780bb
 4. Give the owner the Android acceptance sheet and use their phone-test results to resolve defects.
 5. Rerun automated checks on the final repair head and update this master package with the verified results.
 6. Request explicit approval before merging/deploying. Do not modify live database, Auth settings, secrets, or Edge Functions as part of source-only repairs.
+
+
+## Source-audit update — 9 December 2026
+
+**Current repair branch head:** `8b69cbef08d6da38ffed5eae20e34a7d5608eeb1`  
+**Draft PR:** #3 — remains open, draft, unmerged and not deployed.
+
+### Confirmed source repairs in this branch
+
+- Geography's 20-question practice bank no longer presents every correct answer in the first position; answer rotation retains the original correct-answer mapping and score calculation.
+- The 20-question Geography practice quiz now attempts an authenticated progress save at completion, reuses one operation ID for retries in the same attempt, prevents duplicate concurrent saves, and displays a retry control when cloud saving is not confirmed.
+- The Geography 5-question World Explorer quiz's final completion handler already attempts to save progress and offers a retry; the separate 15-question expanded challenge also has a save/retry path.
+- AI Teacher speech selection now prefers the requested language, then falls back to the device's default/first available speech voice if that language is not installed. It still reports a clear failure if the device exposes no speech voices or playback errors. This is a source-level fallback improvement only; actual Android audio playback remains unverified until the owner tests the phone.
+
+### Latest automated verification
+
+Commit `8b69cbef08d6da38ffed5eae20e34a7d5608eeb1`, workflow run **48229120890** (run number 513): completed successfully. The authenticated student-progress helper test step and the static repository audit step both completed successfully. This validates the repository's automated tests and static source checks for this branch head; it does not validate actual browser audio, Android behaviour, live Supabase data access or account workflows.
+
+### Initial caller inventory for the current subject audit
+
+A source scan of `math.html`, `science.html`, `history.html`, `computer.html`, `home-science.html`, `social-studies.html`, `vocabulary.html`, `general-knowledge.html`, `guided-research.html` and `index.html` confirmed the shared progress helper is included on the main quiz/subject pages (guided research and home page are exceptions by design in this initial scan). The first eight subject/quiz pages expose between one and three direct `gmSaveStudentProgress` call sites each. This is only an inventory, not proof that every quiz saves correctly; each quiz completion and retry path still needs caller-level review.
+
+The repository's static audit passed, including local href/src reference resolution and JavaScript syntax parsing. No claim is made here that every learning fact, image-to-caption match, or interactive control has been fully content-reviewed. Continue the page-by-page review and record each confirmed defect before marking the audit complete.
+
+### Owner acceptance boundary remains unchanged
+
+- Prior Student, Parent, Teacher and classroom tests remain owner-reported successful historical acceptance.
+- Owner will test Android audio and page behaviour directly. Assistant must not claim to have tested the owner's phone.
+- AI Teacher text answer flow is reported by owner as working; the outstanding reported issue is audio playback.
+- Preserve the existing colourful rocket home screen. No merge, publish, production database change, migration, secret change or Edge Function deployment is authorized by this source work.
