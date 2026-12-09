@@ -337,3 +337,8 @@ Extended practice answer choices are now rotated while preserving original answe
 Guided Research had a save handler that called `gmSaveStudentProgress` but did not load Supabase JS, `supabase-config.js`, or `student-cloud-progress.js`. Those script dependencies are now loaded at the end of the page so they are available before a learner can complete the quiz. A regression test checks this wiring. This remains subject to authenticated owner-side acceptance testing; CI only verifies source/test behaviour.
 
 The new rotation changes and Guided Research helper connection are committed on the audit branch. Latest automated verification for these newest changes is pending; do not mark this group complete until the workflow result is checked.
+
+
+### CI correction note — Life Skills renderer
+
+The first CI run after adding answer rotation to the additional learning activities reported a JavaScript syntax error in the Life Skills renderer (one extra closing parenthesis). The 30 Node regression tests had all passed, but the static audit correctly rejected the page. The extra parenthesis has now been removed in `life-skills.html`. A fresh CI run for the corrected branch head is required before this additional activity batch is marked verified.
