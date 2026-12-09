@@ -112,3 +112,26 @@ For each failed check, record:
 - Static checks passed for the PR head.
 - The draft PR is not merged; the source correction is not live on GitHub Pages.
 - Supabase function source drift and the unapplied guardian-consent rate-limit migration remain separate backend tasks.
+
+
+## Focused follow-up checks — 9 December 2026
+
+### AI Teacher voice playback (Android owner test)
+
+- [ ] Open the AI Teacher page in Chrome on the Android phone.
+- [ ] Leave Teaching language set to English first; ask a simple non-sensitive question and wait for the text answer.
+- [ ] Tap **Read answer aloud**. Check whether audio starts and whether the status reports speaking, finished, or a specific error.
+- [ ] Tap **Stop voice**, then tap **Hear phrase** in the language card. Confirm the phrase also plays.
+- [ ] If no sound starts, open Android Settings → General management → Text-to-speech output (wording may vary by Android version). Confirm a speech engine is selected and install/enable an English voice; return to Chrome and repeat.
+- [ ] If it still fails, report the exact status message shown on the AI Teacher page and whether the phrase or answer button failed. Do not send passwords, account emails or private learner data.
+- **Pass:** both the greeting phrase and AI answer can be heard, Stop works, and navigating away stops speech. **Not yet passed:** source fallback is present but the owner's Android playback has not been verified.
+
+### Geography 20-question practice progress
+
+- [ ] Sign in using a fictional student test account and complete the 20-question Geography practice quiz.
+- [ ] Confirm the result shows the final score and, when cloud save succeeds, a cloud-save confirmation.
+- [ ] If cloud save is not confirmed, tap **Retry cloud save** and confirm the result is not double-counted.
+- [ ] Restart the quiz only after the first attempt is finished; complete a new attempt and verify it records as a distinct attempt.
+- **Pass:** each completed attempt is saved once to the currently authenticated student, and retry does not create a duplicate attempt.
+
+These checks are pending owner-side Android/live-account acceptance. Automated CI does not perform them.
