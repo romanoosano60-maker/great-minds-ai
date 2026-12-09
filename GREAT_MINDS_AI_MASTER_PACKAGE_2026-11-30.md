@@ -328,3 +328,12 @@ All work remains on the draft repair branch and PR #3. No merge or GitHub Pages 
 A wider scan of every HTML page using `gmSaveStudentProgress` found three additional UUID incompatibilities outside the ten core subject pages: `encyclopedia.html`, `reading-writing.html`, and `student-profile.html`. All three have now been changed to UUID-formatted fallback IDs. The regression test now covers all 26 identified pages that call the shared progress helper, including the core subjects, extra lessons, guided research, games, creative arts, connected practice and student profile. The latest expanded test commit is `697fc708e3053a4359186ad1daa95b24bf2f651a`; its workflow result is pending observation and must be checked before this expanded sweep is marked CI-passed.
 
 The scan found no further timestamp-prefixed save IDs in the other progress-calling pages checked. This check is limited to the current repository branch and the shared helper call sites; it does not prove that a live Supabase insert will succeed for every student, because guardian consent, RLS and account state remain runtime conditions.
+
+
+### Additional learning activities — answer balance and cloud wiring — 9 December 2026
+
+Extended practice answer choices are now rotated while preserving original answer indexes on the Encyclopedia quick knowledge check and extended challenge, Reading & Writing extended challenge, Creative Arts challenge, Guided Research challenge and Life Skills Check. The Life Skills page explicitly states that its quiz runs on-device and does not send a progress record; this privacy-preserving behaviour has been retained. No cloud progress tracking was added to that page.
+
+Guided Research had a save handler that called `gmSaveStudentProgress` but did not load Supabase JS, `supabase-config.js`, or `student-cloud-progress.js`. Those script dependencies are now loaded at the end of the page so they are available before a learner can complete the quiz. A regression test checks this wiring. This remains subject to authenticated owner-side acceptance testing; CI only verifies source/test behaviour.
+
+The new rotation changes and Guided Research helper connection are committed on the audit branch. Latest automated verification for these newest changes is pending; do not mark this group complete until the workflow result is checked.
