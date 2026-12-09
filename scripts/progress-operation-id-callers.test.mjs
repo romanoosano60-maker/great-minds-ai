@@ -102,10 +102,10 @@ test("Advanced Learning rotates displayed choices while preserving the original 
 
 test("Picture Stories keeps every book page connected to a matching illustration", () => {
   const source = readFileSync(new URL("../picture-stories.html", import.meta.url), "utf8");
-  const picturesMatch = source.match(/const pictures=(\\{[\\s\\S]*?\\});const pictureAlts=/);
-  const booksMatch = source.match(/const books=(\\[[\\s\\S]*?\\]);\\s*const grid=/);
-  const abcArtMatch = source.match(/const art=(\\{[\\s\\S]*?\\})\\[match\\]/);
-  const abcAssetsMatch = source.match(/const assetMap=(\\{[\\s\\S]*?\\});const asset=/);
+  const picturesMatch = source.match(/const pictures=(\{[\s\S]*?\});const pictureAlts=/);
+  const booksMatch = source.match(/const books=(\[[\s\S]*?\]);\s*const grid=/);
+  const abcArtMatch = source.match(/const art=(\{[\s\S]*?\})\[match\]/);
+  const abcAssetsMatch = source.match(/const assetMap=(\{[\s\S]*?\});const asset=/);
   assert.ok(picturesMatch, "the story illustration catalogue must be present");
   assert.ok(booksMatch, "the story book catalogue must be present");
   assert.ok(abcArtMatch, "the ABC illustration catalogue must be present");
