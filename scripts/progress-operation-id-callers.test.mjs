@@ -30,3 +30,24 @@ test("independent learner history imports only matching local-only records", () 
   assert.match(helper, /storage_scope:\s*authCheckFailed\s*\?\s*"unverified-session"/);
   assert.match(independent, /storage_scope==="independent-local"&&r\.student_nickname===nickname/);
 });
+
+
+const subjectPages = [
+  "math.html", "english.html", "vocabulary.html", "science.html",
+  "history.html", "computer.html", "home-science.html",
+  "social-studies.html", "general-knowledge.html", "geography.html"
+];
+
+test("all subject progress callers avoid timestamp-based IDs rejected by the shared UUID validator", () => {
+  for (const page of subjectPages) {
+    const source = readFileSync(new URL("../" + page, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /["']gm-["']\s*\+\s*Date\.now\(\)/, page + " contains a non-UUID timestamp operation ID");
+  }
+});
+
+test("rotated extended quiz renderers preserve answer-key mapping across subject practice pages", () => {
+  for (const page of ["science.html", "history.html", "computer.html", "home-science.html", "social-studies.html", "general-knowledge.html", "geography.html"]) {
+    const source = readFileSync(new URL("../" + page, import.meta.url), "utf8");
+    assert.match(source, /const options=bank\[at\]\[1\],offset=at%options\.length,correct=\(bank\[at\]\[2\]-offset\+options\.length\)%options\.length/, page + " must map rotated displayed options to the original correct answer");
+  }
+});
