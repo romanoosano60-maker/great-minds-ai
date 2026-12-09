@@ -135,3 +135,15 @@ For each failed check, record:
 - **Pass:** each completed attempt is saved once to the currently authenticated student, and retry does not create a duplicate attempt.
 
 These checks are pending owner-side Android/live-account acceptance. Automated CI does not perform them.
+
+
+## Additional learning-activity checks — 9 December 2026
+
+- [ ] Open **Advanced Learning**. Select Mathematics, English and Science separately. Complete the five-question check-in and confirm that the correct answers remain correct after answer choices move position.
+- [ ] Open English More Lessons, Mathematics More Lessons, Science More Lessons, Computer Studies More Lessons and Social Studies More Lessons. Complete each short lesson quiz and confirm the answer feedback and score still match the original question.
+- [ ] Open Encyclopedia and complete both the quick knowledge check and extended challenge. Confirm score feedback and retry behaviour.
+- [ ] Open Reading & Writing, Creative Arts and Guided Research. Complete the extended challenge on each and confirm that the page displays cloud-save confirmation only when the helper confirms a save; otherwise use the retry control.
+- [ ] Open Life Skills & Wellbeing. Confirm the eight-question check still works and its results remain on the device only, as the page's privacy notice states.
+- [ ] Do not use real child details in any test. Use a designated owner-controlled test account and fictional learner information.
+
+**Pass condition:** the changed option order does not change the correct-answer result or score; the page remains usable on Android; and cloud status is truthful. These are owner-side acceptance checks and are not covered by GitHub static tests.
