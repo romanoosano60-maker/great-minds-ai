@@ -289,3 +289,16 @@ The repository's static audit passed, including local href/src reference resolut
 - Owner will test Android audio and page behaviour directly. Assistant must not claim to have tested the owner's phone.
 - AI Teacher text answer flow is reported by owner as working; the outstanding reported issue is audio playback.
 - Preserve the existing colourful rocket home screen. No merge, publish, production database change, migration, secret change or Edge Function deployment is authorized by this source work.
+
+
+### Subject quiz answer-balance and progress-ID follow-up — 9 December 2026
+
+A broader source review found repeated answer-position bias in the 20-question practice banks: History, Computer Studies, Home Science, Social Studies and General Knowledge had every correct answer in option 1 (array index 0); Science's larger practice bank also showed this pattern. The practice renderer has now been updated on those pages to rotate the displayed option order by question while mapping the selected displayed index back to the original answer key. Feedback still displays the original correct answer and the score increments only for the correct displayed choice. Mathematics' extended bank and Geography's 20-question bank already use rotated answer choices from earlier corrections.
+
+The Science practice save fallback also used a timestamp/random string, which does not satisfy the shared progress helper's UUID operation-ID validation. It has been changed to a UUID-formatted fallback. This was a source defect identified by inspection; successful authenticated cloud saving still requires a real test account/device confirmation.
+
+**Files updated in this follow-up:** `science.html`, `history.html`, `computer.html`, `home-science.html`, `social-studies.html`, `general-knowledge.html`.
+
+**Verification state:** these latest answer-order and Science ID changes are committed to the audit branch. A fresh GitHub Actions result for the newest branch head has not yet been returned in the current check; do not mark this follow-up CI-passed until that run is observed. The earlier successful run 48229120890 applies to its earlier head only.
+
+**Content review boundary:** answer-position bias is corrected in the listed extended practice banks, but factual validation of every lesson, every short quiz, every image/caption pair and every dynamic activity remains in progress. The repository-wide static link/syntax audit does not perform educational fact-checking or visual inspection.
