@@ -302,3 +302,22 @@ The Science practice save fallback also used a timestamp/random string, which do
 **Verification state:** these latest answer-order and Science ID changes are committed to the audit branch. A fresh GitHub Actions result for the newest branch head has not yet been returned in the current check; do not mark this follow-up CI-passed until that run is observed. The earlier successful run 48229120890 applies to its earlier head only.
 
 **Content review boundary:** answer-position bias is corrected in the listed extended practice banks, but factual validation of every lesson, every short quiz, every image/caption pair and every dynamic activity remains in progress. The repository-wide static link/syntax audit does not perform educational fact-checking or visual inspection.
+
+
+### Progress operation-ID compatibility audit — 9 December 2026
+
+The shared progress helper enforces UUID-shaped operation IDs. A caller audit found six subject-page fallback generators using a timestamp-prefixed `gm-` value that the helper rejects. These fallbacks have now been converted to UUID-formatted values in Mathematics, Science, History, Computer Studies, Home Science and General Knowledge. History's short-quiz save fallback was included. Existing UUID fallbacks on English, Vocabulary, Social Studies and Geography were retained.
+
+Regression coverage in `scripts/progress-operation-id-callers.test.mjs` now checks all ten core subject pages for the invalid timestamp-prefixed form and checks the rotated-answer mapping on the seven affected extended practice banks plus Geography. The latest run for commit `ec565263ac69c5c20fd8a4404f7a0574dec424a4` (workflow run **48229831915**, run number 523) completed successfully. The authenticated progress-helper tests and static repository audit both passed.
+
+### Learning-page source review — current scope
+
+- Reviewed source for Mathematics, English, Vocabulary, Science, History, Computer Studies, Home Science, Social Studies, General Knowledge and Geography.
+- Confirmed local image references in those pages carry alt text, and static repository checks pass for local file references and JavaScript syntax.
+- Checked the short quiz banks in Mathematics, English, Science, History, Computer Studies, Social Studies and Geography for obvious factual inconsistencies; the inspected questions and keyed answers appear internally consistent at this initial pass. General Knowledge's five-answer explanation set also appears consistent on inspection.
+- Home Science's five-question radio quiz wraps each radio input in a text label; a simple static input-ID scan initially flagged these, but manual inspection confirmed they are labelled by their wrapping labels.
+- This is not a full curriculum review. Age-level progression, every fact in every lesson, all picture-to-caption relationships, all generated/dynamic activities, and hands-on usability still require further review and owner testing. Avoid marking those areas complete prematurely.
+
+### Current branch and deployment boundary
+
+All work remains on the draft repair branch and PR #3. No merge or GitHub Pages deployment has occurred. No live Supabase data, RLS policies, migrations, secrets, authentication configuration, or Edge Functions have been changed.
