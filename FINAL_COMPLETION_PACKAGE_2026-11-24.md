@@ -1,5 +1,7 @@
 # Great Minds AI — Consolidated Completion Package
 
+> **Historical snapshot:** This 24 November package is retained for dated evidence. The current authoritative status is in [GREAT_MINDS_AI_MASTER_PACKAGE_2026-11-30.md](GREAT_MINDS_AI_MASTER_PACKAGE_2026-11-30.md).
+
 **Audit snapshot:** 24 November 2026  
 **Repository:** `romanoosano60-maker/great-minds-ai`  
 **Default branch:** `main`  

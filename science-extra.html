@@ -40,4 +40,16 @@ document.querySelectorAll("section.lesson").forEach((section)=>{const prompt=sec
  let finished=false;const ready=()=>{if(finished||request!==window.__gmSpeechRequest||!synth.getVoices().length)return;finished=true;synth.removeEventListener("voiceschanged",ready);start();};
  synth.addEventListener("voiceschanged",ready);setTimeout(()=>{if(finished)return;finished=true;synth.removeEventListener("voiceschanged",ready);start();},1800);
 }</script><script src="assets/js/level-challenges.js" defer></script>
+<script>
+(function gmRotateExtraLessonChoices(){
+  document.querySelectorAll("section.lesson").forEach((section,index)=>{
+    const container=section.querySelector(".choices");
+    if(!container)return;
+    const buttons=Array.from(container.querySelectorAll("button"));
+    if(buttons.length<2)return;
+    const offset=(index+1)%buttons.length;
+    buttons.slice(offset).concat(buttons.slice(0,offset)).forEach(button=>container.appendChild(button));
+  });
+})();
+</script>
 </body></html>
