@@ -321,3 +321,10 @@ Regression coverage in `scripts/progress-operation-id-callers.test.mjs` now chec
 ### Current branch and deployment boundary
 
 All work remains on the draft repair branch and PR #3. No merge or GitHub Pages deployment has occurred. No live Supabase data, RLS policies, migrations, secrets, authentication configuration, or Edge Functions have been changed.
+
+
+### Wider repository progress-save caller sweep — 9 December 2026
+
+A wider scan of every HTML page using `gmSaveStudentProgress` found three additional UUID incompatibilities outside the ten core subject pages: `encyclopedia.html`, `reading-writing.html`, and `student-profile.html`. All three have now been changed to UUID-formatted fallback IDs. The regression test now covers all 26 identified pages that call the shared progress helper, including the core subjects, extra lessons, guided research, games, creative arts, connected practice and student profile. The latest expanded test commit is `697fc708e3053a4359186ad1daa95b24bf2f651a`; its workflow result is pending observation and must be checked before this expanded sweep is marked CI-passed.
+
+The scan found no further timestamp-prefixed save IDs in the other progress-calling pages checked. This check is limited to the current repository branch and the shared helper call sites; it does not prove that a live Supabase insert will succeed for every student, because guardian consent, RLS and account state remain runtime conditions.
