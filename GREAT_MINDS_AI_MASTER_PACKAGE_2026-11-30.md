@@ -351,3 +351,10 @@ The Life Skills syntax correction and all preceding answer-rotation, UUID, and G
 The SVG source review also confirmed that sampled English, Science, Geography, History and Computer Studies illustration files have semantic SVG titles/descriptions and valid viewBoxes. The corresponding core page image tags have alt text. This is a sampled source inspection, not a visual device rendering review of all 99 SVG assets.
 
 **Newly source-verified changes:** answer rotation in Encyclopedia (quick check and extended challenge), Reading & Writing, Creative Arts, Guided Research and Life Skills; Guided Research now loads its required Supabase/progress helper scripts. Life Skills remains deliberately local-only per its own notice. Real-device usability and authenticated cloud writes remain owner acceptance tasks.
+
+
+### Extra subject lesson quizzes — answer-order improvement — 9 December 2026
+
+The five-question lesson quizzes in `english-extra.html`, `math-extra.html`, `science-extra.html`, `computer-extra.html` and `social-extra.html` now rotate the existing answer buttons by lesson. The original inline answer indexes remain attached to their original buttons, so the existing answer key and scoring logic are preserved. This removes a predictable first-choice pattern in several of these short lesson quizzes without rewriting their educational content.
+
+A regression test now checks that all five extra subject pages include the button-rotation logic. Commit `56cd675acfe3e2536093040a0ea08306d1d6952e` contains the test update; the latest workflow for this newest group is still pending observation at the time of this package note. The existing successful workflow 48230494928 verifies the preceding batch, not this newer five-page addition.
