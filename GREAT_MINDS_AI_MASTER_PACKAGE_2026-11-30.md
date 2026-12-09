@@ -380,3 +380,31 @@ The detailed job log for successful workflow **48230782609** (run number 546) co
 ### Latest audit scan totals — repair branch
 
 For successful workflow **48230782609** (run number 546), the static audit scanned **63 HTML files**, **10 JavaScript files**, parsed **137 executable inline script blocks**, and checked **621 local href/src references**. The 132-inline-script figure in the older main-branch snapshot above is historical and should not be confused with this later repair-branch scan.
+
+## 10. Continued learning-area and illustration audit — 9 December 2026
+
+The next page-by-page review covered english-9.html, english-story-studio.html, dictionary.html, picture-stories.html, discovery-creativity.html, homework.html and life-skills.html.
+
+### Picture Stories — source mapping verified
+
+- Confirmed **8 books** are present: Space Adventure, ABC Picture Book, Little Science Book, Wonderful World, How Earth Got Its Patches, Learning Together, Mr Hare and the Jackal, and Leo Finds His Mighty Roar.
+- Confirmed all **70 non-ABC story pages** reference an existing illustration key in the page's embedded picture catalogue.
+- Confirmed the ABC book uses a separate matching illustration catalogue for its letter pages, with matching descriptive alt-text entries and mapped SVG assets where provided.
+- Added a regression test to check the eight-book catalogue, every page-to-illustration mapping, ABC illustration keys and the existence of mapped SVG files.
+- Latest workflow run **48232558280** (run 553) passed **33 tests, 0 failed** and the static repository audit passed. This includes the new Picture Stories mapping test.
+- This is a source-data and path audit. It does not claim that every illustration has been visually inspected on a Samsung phone or that every image renders correctly in Android Chrome.
+
+### Other page checks
+
+- English Story Studio: the four comprehension questions match the story text; completion triggers a protected progress-save attempt; the writing area remains device-local and is not uploaded.
+- Dictionary: word definitions, example sentences and search/filter logic were reviewed; learner practice sentences are stored locally on the device.
+- Discovery & Creativity: reviewed the visible starter activities and answer keys; no obvious mismatch found in the sampled activities. Full age-level and curriculum review remains open.
+- Homework: the page clearly separates Supabase-protected classroom homework from older local Teacher/Student/Parent demonstration tabs. Its warning explicitly says not to enter real children's personal information in the local demonstration.
+- Life Skills: privacy-preserving local-only quiz behaviour remains in place; no cloud progress upload was added.
+
+### Still outstanding
+
+- Full visual inspection of the complete illustration library and real-device image rendering.
+- Broader factual accuracy, age suitability, reading-level and curriculum review across all lesson and story pages.
+- Owner Android checks, especially AI Teacher audio, voice output settings, actual account boundaries, cloud-save confirmation, and navigation.
+- Live Supabase security and consent verification must remain read-only until the owner explicitly approves any production change.
