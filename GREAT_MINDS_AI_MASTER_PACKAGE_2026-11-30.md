@@ -358,3 +358,8 @@ The SVG source review also confirmed that sampled English, Science, Geography, H
 The five-question lesson quizzes in `english-extra.html`, `math-extra.html`, `science-extra.html`, `computer-extra.html` and `social-extra.html` now rotate the existing answer buttons by lesson. The original inline answer indexes remain attached to their original buttons, so the existing answer key and scoring logic are preserved. This removes a predictable first-choice pattern in several of these short lesson quizzes without rewriting their educational content.
 
 A regression test now checks that all five extra subject pages include the button-rotation logic. Commit `56cd675acfe3e2536093040a0ea08306d1d6952e` contains the test update; the latest workflow for this newest group is still pending observation at the time of this package note. The existing successful workflow 48230494928 verifies the preceding batch, not this newer five-page addition.
+
+
+### Advanced Learning check-in — answer-order improvement — 9 December 2026
+
+The five-question Advanced Learning check-in now rotates displayed answer choices by question index while passing the original answer index into the existing scoring function. This preserves its keyed answers and explanations. A regression test covers the original-index mapping. Commit `30ec7c85af190c6242b0f9e006abbbd42fb2bba5` contains the new test; automated workflow verification for the extra-subject and Advanced Learning answer-order updates remains pending at the time of this note.
