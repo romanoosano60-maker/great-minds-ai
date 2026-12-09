@@ -89,8 +89,9 @@ function speakInTeacherLanguage(text,rate){
  const start=()=>{
   if(started||request!==teacherSpeechRequest)return started;
   const voices=synth.getVoices()||[];
-  const voice=voices.find(v=>v.lang&&v.lang.toLowerCase()===locale.toLowerCase())||voices.find(v=>v.lang&&v.lang.toLowerCase().split("-")[0]===base);
-  if(!voice)return false;utterance.voice=voice;utterance.lang=voice.lang;
+  const voice=voices.find(v=>v.lang&&v.lang.toLowerCase()===locale.toLowerCase())||voices.find(v=>v.lang&&v.lang.toLowerCase().split("-")[0]===base)||voices.find(v=>v.default&&v.lang&&v.lang.toLowerCase().split("-")[0]===base);
+  if(!voice){$("voiceStatus").textContent="No installed voice matches "+locale+". Check Android Text-to-speech settings and install the selected language voice; you can still read the answer on screen.";return false}
+  utterance.voice=voice;utterance.lang=voice.lang;
   started=true;
   utterance.onstart=()=>{if(request===teacherSpeechRequest)$("voiceStatus").textContent="Speaking in "+(voice?voice.lang:locale)+"…"};
   utterance.onend=()=>{if(request===teacherSpeechRequest)$("voiceStatus").textContent="Finished speaking."};
