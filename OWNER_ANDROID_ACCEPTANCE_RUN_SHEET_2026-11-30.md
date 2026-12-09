@@ -107,8 +107,8 @@ For each failed check, record:
 
 ## Current engineering evidence (separate from owner acceptance)
 
-- Audit PR head: `7f6d9eafb613e1e8559f97ffb7935f0525474177`.
-- Final GitHub Actions run: `46397220477` — success; 23 tests passed, 0 failed.
+- Audit PR head at the latest package review: `cb6f2c926671edc2a35edff624c86082886e1eac`.
+- Latest recorded GitHub Actions run: `46398886320` — success; the PR record reports 25 tests passed.
 - Static checks passed for the PR head.
 - The draft PR is not merged; the source correction is not live on GitHub Pages.
 - Supabase function source drift and the unapplied guardian-consent rate-limit migration remain separate backend tasks.
