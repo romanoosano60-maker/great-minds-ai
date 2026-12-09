@@ -235,3 +235,27 @@ A source file, checklist or successful CI run cannot substitute for a real devic
 8. Only then begin native Android packaging and release preparation.
 
 **Audit conclusion:** Great Minds AI has substantial learning content, a modular web app, deployed Supabase functions, identity-bound progress retry and a successful static CI/deployment history. The main remaining work is controlled source/backend reconciliation, full progress-caller review, authenticated AI and LiveKit runtime verification, Android/separate-account acceptance, verified network boundaries, guardian/legal safeguards and native packaging.
+
+
+## Owner scope confirmation — 9 December 2026
+
+The owner clarified the acceptance scope for the combined completion package:
+
+- **Student, Parent, Teacher and classroom workflows:** owner reports these were tested successfully in the previous session. Do not restart the full account/classroom test suite as the first priority. Preserve this as owner-reported prior acceptance, and only perform focused regression checks if a code change touches these flows or a defect is found.
+- **AI Teacher:** the outstanding reported issue is voice/audio playback. The owner reports the text/AI response flow is otherwise usable. Prioritise tracing the speech/playback path, browser voice availability, user-gesture requirements, audio status/error handling and Android Chrome compatibility. Do not claim the voice issue is fixed until it is tested on the owner's Android phone.
+- **Android acceptance:** the owner will perform hands-on testing on their own Android phone. Engineering work should provide a concise test sheet and fix source defects found from the owner's results; do not describe the phone as tested by the assistant.
+- **Main engineering priority:** thoroughly inspect all application pages, lesson banks, question/answer accuracy, subject-picture matching, navigation and links, progress-save/retry handling, accessibility/readability, and missing or broken local assets. Report findings by page/subject, repair verified source defects in the audit branch, and rerun CI.
+- Keep all work in this single master package. Preserve the existing colourful rocket home screen and do not change its design without explicit approval.
+
+### Latest audit-branch CI evidence
+
+The current audit-branch head at the time of this update (d2481c83cda20e185780bb2d65c36f2d187cf39a) has a completed successful GitHub Actions run 48224193968 (workflow run 507). Its job steps Test authenticated student progress helper and Run static audit both completed successfully. This is a source-level workflow result, not browser, Android, AI voice, or live-account acceptance.
+
+### Revised order of work
+
+1. Continue page-by-page source audit and lesson-content/asset/navigation review; record exact findings and fix confirmed defects on the audit branch.
+2. Trace and repair AI Teacher voice playback; keep text-answer success and voice playback as separate checks.
+3. Keep prior Student/Parent/Teacher/classroom owner tests as accepted historical evidence; run only targeted regression checks where code changes warrant them.
+4. Give the owner the Android acceptance sheet and use their phone-test results to resolve defects.
+5. Rerun automated checks on the final repair head and update this master package with the verified results.
+6. Request explicit approval before merging/deploying. Do not modify live database, Auth settings, secrets, or Edge Functions as part of source-only repairs.
