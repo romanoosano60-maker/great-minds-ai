@@ -375,3 +375,8 @@ The latest code verification therefore covers the answer-order changes across th
 ### Exact regression-test count — latest successful code workflow
 
 The detailed job log for successful workflow **48230782609** (run number 546) confirms **32 tests passed, 0 failed**. This includes the expanded progress-ID caller audit, subject and additional-activity answer-order mapping checks, Guided Research helper wiring, and the existing authenticated progress-helper tests.
+
+
+### Latest audit scan totals — repair branch
+
+For successful workflow **48230782609** (run number 546), the static audit scanned **63 HTML files**, **10 JavaScript files**, parsed **137 executable inline script blocks**, and checked **621 local href/src references**. The 132-inline-script figure in the older main-branch snapshot above is historical and should not be confused with this later repair-branch scan.
