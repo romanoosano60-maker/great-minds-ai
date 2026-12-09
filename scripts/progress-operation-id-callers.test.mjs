@@ -35,7 +35,8 @@ test("independent learner history imports only matching local-only records", () 
 const subjectPages = [
   "math.html", "english.html", "vocabulary.html", "science.html",
   "history.html", "computer.html", "home-science.html",
-  "social-studies.html", "general-knowledge.html", "geography.html"
+  "social-studies.html", "general-knowledge.html", "geography.html",
+  "encyclopedia.html", "reading-writing.html", "student-profile.html"
 ];
 
 test("all subject progress callers avoid timestamp-based IDs rejected by the shared UUID validator", () => {
