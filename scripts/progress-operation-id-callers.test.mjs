@@ -36,7 +36,11 @@ const subjectPages = [
   "math.html", "english.html", "vocabulary.html", "science.html",
   "history.html", "computer.html", "home-science.html",
   "social-studies.html", "general-knowledge.html", "geography.html",
-  "encyclopedia.html", "reading-writing.html", "student-profile.html"
+  "encyclopedia.html", "reading-writing.html", "student-profile.html",
+  "advanced-learning.html", "computer-extra.html", "connected-practice.html",
+  "creative-arts.html", "english-9.html", "english-extra.html",
+  "english-story-studio.html", "games.html", "guided-research.html",
+  "math-extra.html", "science-extra.html", "social-extra.html", "social.html"
 ];
 
 test("all subject progress callers avoid timestamp-based IDs rejected by the shared UUID validator", () => {
