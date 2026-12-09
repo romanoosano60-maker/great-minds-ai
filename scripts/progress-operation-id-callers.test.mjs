@@ -56,3 +56,21 @@ test("rotated extended quiz renderers preserve answer-key mapping across subject
     assert.match(source, /const options=bank\[at\]\[1\],offset=at%options\.length,correct=\(bank\[at\]\[2\]-offset\+options\.length\)%options\.length/, page + " must map rotated displayed options to the original correct answer");
   }
 });
+
+
+test("object-based Encyclopedia quick check rotates choices without changing its answer key", () => {
+  const source = readFileSync(new URL("../encyclopedia.html", import.meta.url), "utf8");
+  assert.match(source, /const options=q\.a,offset=index%options\.length;options\.forEach/);
+  assert.match(source, /if\(originalIndex===q\.correct\)/);
+});
+
+test("additional learning challenges rotate choices against their original answer indexes", () => {
+  for (const page of ["encyclopedia.html", "reading-writing.html", "creative-arts.html", "guided-research.html"]) {
+    const source = readFileSync(new URL("../" + page, import.meta.url), "utf8");
+    assert.match(source, /const options=q\[1\],offset=i%options\.length;options\.forEach/ , page + " must rotate displayed options");
+    assert.match(source, /if\(originalIndex===q\[2\]\)/, page + " must retain original correct-answer mapping");
+  }
+  const lifeSkills = readFileSync(new URL("../life-skills.html", import.meta.url), "utf8");
+  assert.match(lifeSkills, /const options=q\[1\],offset=qi%options\.length;options\.forEach/);
+  assert.match(lifeSkills, /choose\(originalIndex\)/);
+});
