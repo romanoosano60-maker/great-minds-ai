@@ -363,3 +363,10 @@ A regression test now checks that all five extra subject pages include the butto
 ### Advanced Learning check-in — answer-order improvement — 9 December 2026
 
 The five-question Advanced Learning check-in now rotates displayed answer choices by question index while passing the original answer index into the existing scoring function. This preserves its keyed answers and explanations. A regression test covers the original-index mapping. Commit `30ec7c85af190c6242b0f9e006abbbd42fb2bba5` contains the new test; automated workflow verification for the extra-subject and Advanced Learning answer-order updates remains pending at the time of this note.
+
+
+### Extra-subject and Advanced Learning verification — 9 December 2026
+
+The five extra subject lesson pages and Advanced Learning answer-order changes are included in successful workflow run **48230782609** (run number 546), associated with commit `30ec7c85af190c6242b0f9e006abbbd42fb2bba5`. The authenticated student-progress tests and static audit both passed. The static audit parses all inline scripts and checks local references, so it also verified the Life Skills syntax correction and the Guided Research script wiring included earlier in this branch. The owner Android run sheet now contains a focused checklist for these changed activities.
+
+The latest code verification therefore covers the answer-order changes across the additional practice pages and the broader progress-ID caller audit. It does not replace live cloud-write testing or the owner's Android audio/interaction checks.
