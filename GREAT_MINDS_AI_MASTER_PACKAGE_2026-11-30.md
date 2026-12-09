@@ -408,3 +408,16 @@ The next page-by-page review covered english-9.html, english-story-studio.html, 
 - Broader factual accuracy, age suitability, reading-level and curriculum review across all lesson and story pages.
 - Owner Android checks, especially AI Teacher audio, voice output settings, actual account boundaries, cloud-save confirmation, and navigation.
 - Live Supabase security and consent verification must remain read-only until the owner explicitly approves any production change.
+
+## 11. Extra subject lesson content review — 9 December 2026
+
+Reviewed the five-question lesson sets and answer explanations in English, Mathematics, Science, Computer Studies and Social Studies extra-lesson pages.
+
+- English: noun identification, subject-verb agreement, story character, spelling of “friend”, and question-mark use. Sampled answers and explanations agree with the prompts.
+- Mathematics: division, half of eight, triangle sides, metres-to-centimetres conversion and multiplication. Answer keys and explanations agree with the displayed choices.
+- Science: photosynthesis, heart function, states of matter, Earth's place in the Solar System and renewable solar energy. Sampled answers agree with the questions.
+- Computer Studies: keyboard as input device, password privacy, folder purpose, algorithm meaning and sensor detection. Answer keys align with the intended beginner concepts.
+- Social Studies: opposite compass direction, firefighter role, respectful behaviour, water conservation and learning about cultures. Answer keys align with the displayed choices.
+- The answer-order rotation remains separate from original answer indexes, as covered by the existing regression tests.
+
+This is a targeted source review of five short quiz sets, not a complete curriculum, age-band, accessibility or expert subject-matter review. Continue broader content review page by page.
