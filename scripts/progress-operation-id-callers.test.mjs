@@ -99,3 +99,37 @@ test("Advanced Learning rotates displayed choices while preserving the original 
   assert.match(source, /const offset=index%item\.a\.length;item\.a\.forEach/);
   assert.match(source, /choose\(originalIndex\)/);
 });
+
+test("Picture Stories keeps every book page connected to a matching illustration", () => {
+  const source = readFileSync(new URL("../picture-stories.html", import.meta.url), "utf8");
+  const picturesMatch = source.match(/const pictures=(\\{[\\s\\S]*?\\});const pictureAlts=/);
+  const booksMatch = source.match(/const books=(\\[[\\s\\S]*?\\]);\\s*const grid=/);
+  const abcArtMatch = source.match(/const art=(\\{[\\s\\S]*?\\})\\[match\\]/);
+  const abcAssetsMatch = source.match(/const assetMap=(\\{[\\s\\S]*?\\});const asset=/);
+  assert.ok(picturesMatch, "the story illustration catalogue must be present");
+  assert.ok(booksMatch, "the story book catalogue must be present");
+  assert.ok(abcArtMatch, "the ABC illustration catalogue must be present");
+  assert.ok(abcAssetsMatch, "the ABC SVG asset map must be present");
+  const pictures = JSON.parse(picturesMatch[1]);
+  const books = JSON.parse(booksMatch[1]);
+  const abcArt = JSON.parse(abcArtMatch[1]);
+  const abcAssets = JSON.parse(abcAssetsMatch[1]);
+  assert.equal(books.length, 8, "the current eight story books must remain available");
+  for (const book of books) {
+    for (const [pageNumber, page] of book.pages.entries()) {
+      const key = page[0];
+      if (book.id === "abc" && key !== "English") {
+        assert.ok(abcArt[key], book.title + " page " + (pageNumber + 1) + " needs a matching ABC picture");
+        continue;
+      }
+      assert.ok(pictures[key], book.title + " page " + (pageNumber + 1) + " needs a matching story illustration");
+    }
+  }
+  for (const [label, asset] of Object.entries(abcAssets)) {
+    assert.ok(abcArt[label], label + " SVG asset must have matching alt text data");
+    assert.ok(
+      readFileSync(new URL("../assets/3d-style/" + asset + ".svg", import.meta.url), "utf8").includes("<svg"),
+      "ABC illustration asset must exist and contain SVG markup: " + asset
+    );
+  }
+});
